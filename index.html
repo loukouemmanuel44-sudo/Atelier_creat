@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <?= $page_title ?>
+    </title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: #3b5fe2;
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-gauche {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-gauche img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: white;
+            padding: 3px;
+        }
+
+        .nav-gauche h1 {
+            color: white;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .nav-gauche p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        nav a.btn-nav {
+            background-color: white;
+            color: #3b5fe2;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contenu {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .bienvenue {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .bienvenue h2 {
+            margin: 0 0 8px 0;
+            font-size: 22px;
+        }
+
+        .bienvenue p {
+            margin: 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .modules {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .module {
+            flex: 1;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s;
+        }
+
+        .module:hover {
+            transform: scale(1.05);
+        }
+
+        .module-haut {
+            padding: 30px 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .module-haut p {
+            margin: 10px 0 0 0;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .module-bas {
+            padding: 12px 15px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .bleu {
+            background-color: #3b5fe2;
+        }
+
+        .vert {
+            background-color: #2ebd7a;
+        }
+
+        .orange {
+            background-color: #f47c30;
+        }
+
+        .violet {
+            background-color: #7b3fc4;
+        }
+
+        .astuce {
+            background-color: #eef1fd;
+            border-left: 4px solid #3b5fe2;
+            padding: 15px 20px;
+            border-radius: 5px;
+        }
+
+        .astuce h3 {
+            color: #3b5fe2;
+            margin: 0 0 6px 0;
+            font-size: 14px;
+        }
+
+        .astuce p {
+            margin: 0;
+            font-size: 13px;
+            color: #555;
+        }
+
+        footer {
+            background-color: #222;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-gauche">
+            <img src="logo.png" alt="Logo StudSpace">
+            <div>
+                <h1>StudSpace</h1>
+                <p>Bachelor 1</p>
+            </div>
+        </div>
+        <a href="connexion.php" class="btn-nav">Connexion</a>
+    </nav>
+
+    <div class="contenu">
+
+        <div class="bienvenue">
+            <h2>Bienvenue sur StudSpace</h2>
+            <p>Votre plateforme dédiée pour gérer votre parcours en Bachelor 1. Accédez à toutes vos ressources
+                académiques et informations étudiantes en un seul endroit.</p>
+        </div>
+
+        <div class="modules">
+
+            <a href="emploi_du_temps.html" class="module">
+                <div class="module-haut bleu">
+                    <p>Emploi du temps</p>
+                </div>
+                <div class="module-bas">
+                    Consultez votre emploi du temps hebdomadaire et vos salles de cours
+                </div>
+            </a>
+
+            <a href="vie_etudiante.html" class="module">
+                <div class="module-haut vert">
+                    <p>Vie étudiante</p>
+                </div>
+                <div class="module-bas">
+                    Informations, actualités et événements de la vie sur le campus
+                </div>
+            </a>
+
+            <a href="justificatifs.html" class="module">
+                <div class="module-haut orange">
+                    <p>Justification d'absence</p>
+                </div>
+                <div class="module-bas">
+                    Déclarez et justifiez vos absences en quelques clics
+                </div>
+            </a>
+
+            <a href="cours_notes.html" class="module">
+                <div class="module-haut violet">
+                    <p>Mes cours et notes</p>
+                </div>
+                <div class="module-bas">
+                    Accédez à vos cours, documents et relevés de notes
+                </div>
+            </a>
+
+        </div>
+
+        <div class="astuce">
+            <h3>💡 Astuce</h3>
+            <p>Pensez à consulter régulièrement votre emploi du temps et les informations de la vie étudiante pour ne
+                rien manquer des actualités du campus !</p>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 StudSpace - Plateforme étudiante Bachelor 1
+    </footer>
+
+    <script>
+        var modules = document.querySelectorAll('.module');
+        for (var i = 0; i < modules.length; i++) {
+            modules[i].addEventListener('mouseenter', function () {
+                this.style.transform = 'scale(1.05)';
+            });
+            modules[i].addEventListener('mouseleave', function () {
+                this.style.transform = 'scale(1)';
+            });
+        }
+    </script>
+
+</body>
+
+</html>

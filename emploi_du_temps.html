@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $page_title ?></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: #3b5fe2;
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-gauche {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-gauche img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: white;
+            padding: 3px;
+        }
+
+        .nav-gauche h1 {
+            color: white;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .nav-gauche p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        nav a.btn-nav {
+            background-color: white;
+            color: #3b5fe2;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contenu {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .titre-page {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #3b5fe2;
+        }
+
+        .titre-page h2 {
+            margin: 0 0 5px 0;
+            font-size: 20px;
+        }
+
+        .titre-page p {
+            margin: 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .section h3 {
+            margin: 0 0 18px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table th {
+            background-color: #f0f0f0;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .jour-actuel {
+            background-color: #dbeafe;
+            font-weight: bold;
+        }
+
+        .jour-actuel td {
+            color: #1e3a8a;
+        }
+
+        .retour {
+            margin-top: 25px;
+        }
+
+        .retour a {
+            color: #3b5fe2;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .retour a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #222;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-gauche">
+            <img src="logo.png" alt="Logo StudSpace">
+            <div>
+                <h1>StudSpace</h1>
+                <p>Bachelor 1</p>
+            </div>
+        </div>
+        <a href="index.html" class="btn-nav">Accueil</a>
+    </nav>
+
+    <div class="contenu">
+
+        <div class="titre-page">
+            <h2>Emploi du temps</h2>
+            <p>Consultez votre emploi du temps hebdomadaire et vos salles de cours</p>
+        </div>
+
+        <div class="section">
+            <h3>Semaine en cours</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jour</th>
+                        <th>Matin</th>
+                        <th>Après-midi</th>
+                        <th>Salle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="jour-1">
+                        <td>Lundi</td>
+                        <td>Développement Web</td>
+                        <td>Réseaux</td>
+                        <td>Salle 101</td>
+                    </tr>
+                    <tr id="jour-2">
+                        <td>Mardi</td>
+                        <td>Mathématiques</td>
+                        <td>Anglais</td>
+                        <td>Salle 203</td>
+                    </tr>
+                    <tr id="jour-3">
+                        <td>Mercredi</td>
+                        <td>Atelier pratique</td>
+                        <td>Projet transverse</td>
+                        <td>Labo info</td>
+                    </tr>
+                    <tr id="jour-4">
+                        <td>Jeudi</td>
+                        <td>Systèmes Linux</td>
+                        <td>Bases de données</td>
+                        <td>Salle 105</td>
+                    </tr>
+                    <tr id="jour-5">
+                        <td>Vendredi</td>
+                        <td>Cybersécurité</td>
+                        <td>Veille technologique</td>
+                        <td>Salle 302</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="retour">
+            <a href="index.html">← Retour à l'accueil</a>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 StudSpace - Plateforme étudiante Bachelor 1
+    </footer>
+
+    <script>
+        // Mettre en surbrillance le jour actuel
+        var date = new Date();
+        var jourActuel = date.getDay(); // 1=Lundi ... 5=Vendredi
+
+        var ligne = document.getElementById("jour-" + jourActuel);
+        if (ligne) {
+            ligne.classList.add("jour-actuel");
+        }
+    </script>
+
+</body>
+</html>

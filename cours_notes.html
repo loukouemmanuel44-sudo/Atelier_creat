@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $page_title ?></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: #3b5fe2;
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-gauche {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-gauche img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: white;
+            padding: 3px;
+        }
+
+        .nav-gauche h1 {
+            color: white;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .nav-gauche p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        nav a.btn-nav {
+            background-color: white;
+            color: #3b5fe2;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contenu {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .titre-page {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #7b3fc4;
+        }
+
+        .titre-page h2 {
+            margin: 0 0 5px 0;
+            font-size: 20px;
+        }
+
+        .titre-page p {
+            margin: 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .moyenne-box {
+            background-color: #7b3fc4;
+            color: white;
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .moyenne-chiffre {
+            font-size: 42px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .moyenne-texte p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .moyenne-texte span {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .onglets {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .onglet {
+            padding: 8px 18px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+        }
+
+        .onglet.actif {
+            background-color: #7b3fc4;
+            color: white;
+            border-color: #7b3fc4;
+        }
+
+        .section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .section h3 {
+            margin: 0 0 18px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table th {
+            background-color: #f0f0f0;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .note { font-weight: bold; font-size: 14px; }
+        .note-bonne   { color: #276749; }
+        .note-moyenne { color: #856404; }
+        .note-faible  { color: #721c24; }
+
+        .cours-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .cours-item:last-child {
+            border-bottom: none;
+        }
+
+        .cours-nom {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .cours-prof {
+            color: #777;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .btn-telecharger {
+            background-color: #7b3fc4;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn-telecharger:hover {
+            background-color: #6230a0;
+        }
+
+        .contenu-onglet { display: none; }
+        .contenu-onglet.actif { display: block; }
+
+        .retour {
+            margin-top: 25px;
+        }
+
+        .retour a {
+            color: #3b5fe2;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .retour a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #222;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-gauche">
+            <img src="logo.png" alt="Logo StudSpace">
+            <div>
+                <h1>StudSpace</h1>
+                <p>Bachelor 1</p>
+            </div>
+        </div>
+        <a href="index.html" class="btn-nav">Accueil</a>
+    </nav>
+
+    <div class="contenu">
+
+        <div class="titre-page">
+            <h2>Mes cours et notes</h2>
+            <p>Accédez à vos cours, documents et relevés de notes</p>
+        </div>
+
+        <div class="moyenne-box">
+            <div class="moyenne-chiffre">13.4</div>
+            <div class="moyenne-texte">
+                <p>Moyenne générale</p>
+                <span>Semestre 1 — Bachelor 1 SIN</span>
+            </div>
+        </div>
+
+        <div class="onglets">
+            <button class="onglet actif" onclick="afficherOnglet('notes', this)">Mes notes</button>
+            <button class="onglet" onclick="afficherOnglet('cours', this)">Mes cours</button>
+        </div>
+
+        <div id="notes" class="contenu-onglet actif">
+            <div class="section">
+                <h3>Relevé de notes — Semestre 1</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matière</th>
+                            <th>Professeur</th>
+                            <th>Note</th>
+                            <th>Coefficient</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Réseaux informatiques</td>
+                            <td>M. Dupont</td>
+                            <td><span class="note note-bonne">16/20</span></td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Systèmes d'exploitation</td>
+                            <td>Mme. Martin</td>
+                            <td><span class="note note-bonne">14/20</span></td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Programmation</td>
+                            <td>M. Bernard</td>
+                            <td><span class="note note-moyenne">11/20</span></td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Bases de données</td>
+                            <td>Mme. Leroy</td>
+                            <td><span class="note note-bonne">15/20</span></td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Sécurité informatique</td>
+                            <td>M. Moreau</td>
+                            <td><span class="note note-faible">09/20</span></td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Anglais technique</td>
+                            <td>Mme. Simon</td>
+                            <td><span class="note note-bonne">14/20</span></td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="cours" class="contenu-onglet">
+            <div class="section">
+                <h3>Documents de cours disponibles</h3>
+
+                <div class="cours-item">
+                    <div>
+                        <div class="cours-nom">Réseaux informatiques</div>
+                        <div class="cours-prof">M. Dupont — Cours 1 à 8</div>
+                    </div>
+                    <a href="#" class="btn-telecharger">Télécharger</a>
+                </div>
+
+                <div class="cours-item">
+                    <div>
+                        <div class="cours-nom">Systèmes d'exploitation</div>
+                        <div class="cours-prof">Mme. Martin — Cours 1 à 6</div>
+                    </div>
+                    <a href="#" class="btn-telecharger">Télécharger</a>
+                </div>
+
+                <div class="cours-item">
+                    <div>
+                        <div class="cours-nom">Programmation</div>
+                        <div class="cours-prof">M. Bernard — Cours 1 à 10</div>
+                    </div>
+                    <a href="#" class="btn-telecharger">Télécharger</a>
+                </div>
+
+                <div class="cours-item">
+                    <div>
+                        <div class="cours-nom">Bases de données</div>
+                        <div class="cours-prof">Mme. Leroy — Cours 1 à 7</div>
+                    </div>
+                    <a href="#" class="btn-telecharger">Télécharger</a>
+                </div>
+
+                <div class="cours-item">
+                    <div>
+                        <div class="cours-nom">Sécurité informatique</div>
+                        <div class="cours-prof">M. Moreau — Cours 1 à 5</div>
+                    </div>
+                    <a href="#" class="btn-telecharger">Télécharger</a>
+                </div>
+
+                <div class="cours-item">
+                    <div>
+                        <div class="cours-nom">Anglais technique</div>
+                        <div class="cours-prof">Mme. Simon — Cours 1 à 6</div>
+                    </div>
+                    <a href="#" class="btn-telecharger">Télécharger</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="retour">
+            <a href="index.html">← Retour à l'accueil</a>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 StudSpace - Plateforme étudiante Bachelor 1
+    </footer>
+
+    <script>
+        function afficherOnglet(id, bouton) {
+            var onglets = document.querySelectorAll('.contenu-onglet');
+            for (var i = 0; i < onglets.length; i++) {
+                onglets[i].classList.remove('actif');
+            }
+            var boutons = document.querySelectorAll('.onglet');
+            for (var i = 0; i < boutons.length; i++) {
+                boutons[i].classList.remove('actif');
+            }
+            document.getElementById(id).classList.add('actif');
+            bouton.classList.add('actif');
+        }
+    </script>
+
+</body>
+</html>

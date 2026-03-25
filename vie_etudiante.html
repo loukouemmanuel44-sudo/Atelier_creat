@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $page_title ?></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: #3b5fe2;
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-gauche {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-gauche img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: white;
+            padding: 3px;
+        }
+
+        .nav-gauche h1 {
+            color: white;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .nav-gauche p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        nav a.btn-nav {
+            background-color: white;
+            color: #3b5fe2;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contenu {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .titre-page {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #2ebd7a;
+        }
+
+        .titre-page h2 {
+            margin: 0 0 5px 0;
+            font-size: 20px;
+        }
+
+        .titre-page p {
+            margin: 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .section h3 {
+            margin: 0 0 18px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* ANNONCES */
+        .annonce {
+            border-left: 4px solid #2ebd7a;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .annonce:last-child {
+            margin-bottom: 0;
+        }
+
+        .annonce h4 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .annonce p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .annonce .date {
+            font-size: 11px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .retour {
+            margin-top: 25px;
+        }
+
+        .retour a {
+            color: #3b5fe2;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .retour a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #222;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-gauche">
+            <img src="logo.png" alt="Logo StudSpace">
+            <div>
+                <h1>StudSpace</h1>
+                <p>Bachelor 1</p>
+            </div>
+        </div>
+        <a href="index.html" class="btn-nav">Accueil</a>
+    </nav>
+
+    <div class="contenu">
+
+        <div class="titre-page">
+            <h2>Vie étudiante</h2>
+            <p>Informations, actualités et événements de la vie sur le campus</p>
+        </div>
+
+        <!-- ACTUALITÉS -->
+        <div class="section">
+            <h3>Actualités du campus</h3>
+
+            <div class="annonce">
+                <h4>⚽ Tournoi de foot</h4>
+                <p>Rendez-vous mercredi à 14h au city stade. Inscrivez-vous auprès du BDE.</p>
+                <div class="date">25 mars 2026</div>
+            </div>
+
+            <div class="annonce">
+                <h4>🍕 Pizza Party</h4>
+                <p>Vente de parts de pizza dans le hall jeudi midi. 2€ la part.</p>
+                <div class="date">26 mars 2026</div>
+            </div>
+
+            <div class="annonce">
+                <h4>📚 Groupe de révision</h4>
+                <p>Besoin d'aide en SQL ? On se retrouve en salle 204 vendredi à 17h.</p>
+                <div class="date">27 mars 2026</div>
+            </div>
+
+        </div>
+
+        <!-- INFORMATIONS PRATIQUES -->
+        <div class="section">
+            <h3>Informations pratiques</h3>
+
+            <div class="annonce">
+                <h4>🕐 Horaires de la scolarité</h4>
+                <p>Du lundi au vendredi, de 9h à 17h. Bureau au 1er étage, salle 110.</p>
+            </div>
+
+            <div class="annonce">
+                <h4>📍 Accès au campus</h4>
+                <p>Badge obligatoire pour accéder aux bâtiments. En cas de perte, contacter l'accueil.</p>
+            </div>
+
+            <div class="annonce">
+                <h4>📧 Contact BDE</h4>
+                <p>Pour toute question sur la vie étudiante : bde@epsi.fr</p>
+            </div>
+
+        </div>
+
+        <div class="retour">
+            <a href="index.html">← Retour à l'accueil</a>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 StudSpace - Plateforme étudiante Bachelor 1
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $page_title ?></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: #3b5fe2;
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-gauche {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-gauche img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: white;
+            padding: 3px;
+        }
+
+        .nav-gauche h1 {
+            color: white;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .nav-gauche p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        nav a.btn-nav {
+            background-color: white;
+            color: #3b5fe2;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contenu {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .titre-page {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #f47c30;
+        }
+
+        .titre-page h2 {
+            margin: 0 0 5px 0;
+            font-size: 20px;
+        }
+
+        .titre-page p {
+            margin: 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .formulaire {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .formulaire h3 {
+            margin: 0 0 20px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .champ {
+            margin-bottom: 15px;
+        }
+
+        .champ label {
+            display: block;
+            font-size: 13px;
+            color: #444;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .champ input,
+        .champ select,
+        .champ textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .champ textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .champ input:focus,
+        .champ select:focus,
+        .champ textarea:focus {
+            outline: none;
+            border-color: #f47c30;
+        }
+
+        .ligne-deux {
+            display: flex;
+            gap: 15px;
+        }
+
+        .ligne-deux .champ {
+            flex: 1;
+        }
+
+        .btn-envoyer {
+            background-color: #f47c30;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn-envoyer:hover {
+            background-color: #d96820;
+        }
+
+        .historique {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .historique h3 {
+            margin: 0 0 20px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table th {
+            background-color: #f0f0f0;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .statut {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .retour {
+            margin-top: 25px;
+        }
+
+        .retour a {
+            color: #3b5fe2;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .retour a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #222;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-gauche">
+            <img src="logo.png" alt="Logo StudSpace">
+            <div>
+                <h1>StudSpace</h1>
+                <p>Bachelor 1</p>
+            </div>
+        </div>
+        <a href="index.html" class="btn-nav">Accueil</a>
+    </nav>
+
+    <div class="contenu">
+
+        <div class="titre-page">
+            <h2>Justification d'absence</h2>
+            <p>Déclarez et justifiez vos absences en quelques clics</p>
+        </div>
+
+        <div class="formulaire">
+            <h3>Déclarer une absence</h3>
+
+            <div class="ligne-deux">
+                <div class="champ">
+                    <label>Date de début</label>
+                    <input type="date" name="date_debut">
+                </div>
+                <div class="champ">
+                    <label>Date de fin</label>
+                    <input type="date" name="date_fin">
+                </div>
+            </div>
+
+            <div class="champ">
+                <label>Matière concernée</label>
+                <select name="matiere">
+                    <option value="">-- Sélectionner une matière --</option>
+                    <option value="reseaux">Réseaux informatiques</option>
+                    <option value="systemes">Systèmes d'exploitation</option>
+                    <option value="programmation">Programmation</option>
+                    <option value="bdd">Bases de données</option>
+                    <option value="securite">Sécurité informatique</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+
+            <div class="champ">
+                <label>Motif de l'absence</label>
+                <select name="motif">
+                    <option value="">-- Sélectionner un motif --</option>
+                    <option value="maladie">Maladie</option>
+                    <option value="familial">Événement familial</option>
+                    <option value="medical">Rendez-vous médical</option>
+                    <option value="transport">Problème de transport</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+
+            <div class="champ">
+                <label>Commentaire (optionnel)</label>
+                <textarea name="commentaire" placeholder="Précisez votre situation si nécessaire..."></textarea>
+            </div>
+
+            <div class="champ">
+                <label>Pièce jointe (justificatif)</label>
+                <input type="file" name="fichier" accept=".pdf,.jpg,.png">
+            </div>
+
+            <button class="btn-envoyer">Envoyer la demande</button>
+        </div>
+
+        <div class="historique">
+            <h3>Historique de mes absences</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Matière</th>
+                        <th>Motif</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10/03/2026</td>
+                        <td>Réseaux informatiques</td>
+                        <td>Maladie</td>
+                        <td><span class="statut">Accepté</span></td>
+                    </tr>
+                    <tr>
+                        <td>20/02/2026</td>
+                        <td>Programmation</td>
+                        <td>Rendez-vous médical</td>
+                        <td><span class="statut">En attente</span></td>
+                    </tr>
+                    <tr>
+                        <td>05/02/2026</td>
+                        <td>Bases de données</td>
+                        <td>Problème de transport</td>
+                        <td><span class="statut">Refusé</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="retour">
+            <a href="index.html">← Retour à l'accueil</a>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 StudSpace - Plateforme étudiante Bachelor 1
+    </footer>
+
+</body>
+</html>
